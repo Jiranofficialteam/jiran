@@ -15,9 +15,8 @@ const BottomNav = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 glass md:hidden">
-      <div className="divider-gradient absolute top-0 left-0 right-0" />
-      <div className="flex h-[58px] items-center justify-around px-1 safe-area-bottom">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card md:hidden">
+      <div className="flex h-[62px] items-center justify-around px-1 safe-area-bottom">
         {links.map(({ to, icon: Icon, label, isProfile, isCreate }) => {
           const active = pathname === to || (isProfile && pathname.startsWith("/profile"));
           return (
@@ -25,12 +24,12 @@ const BottomNav = () => {
               key={to}
               to={to}
               className={`relative flex h-full flex-1 flex-col items-center justify-center gap-0.5 transition-all duration-200 active:scale-90 ${
-                isCreate ? "" : active ? "text-foreground" : "text-muted-foreground"
+                isCreate ? "" : active ? "text-primary" : "text-muted-foreground"
               }`}
               aria-label={label}
             >
               {isCreate ? (
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl gradient-brand shadow-lg neon-glow transition-transform active:scale-90 animate-gradient-shift">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary shadow-sm transition-transform active:scale-95">
                   <Icon className="h-5 w-5 text-primary-foreground" strokeWidth={2.5} />
                 </div>
               ) : isProfile ? (
@@ -40,11 +39,11 @@ const BottomNav = () => {
               ) : (
                 <>
                   <Icon className={`h-[22px] w-[22px] transition-all duration-200 ${active ? "drop-shadow-sm" : ""}`} strokeWidth={active ? 2.5 : 1.5} />
-                  <span className={`text-[9px] font-medium transition-opacity ${active ? "opacity-100" : "opacity-0"}`}>
+                  <span className={`text-[10px] font-medium transition-colors ${active ? "text-primary" : "text-muted-foreground"}`}>
                     {label}
                   </span>
                   {active && (
-                    <span className="absolute top-0 h-[3px] w-6 rounded-b-full gradient-brand" />
+                    <span className="absolute top-0 h-[3px] w-6 rounded-b-full bg-primary" />
                   )}
                 </>
               )}

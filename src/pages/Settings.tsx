@@ -25,9 +25,11 @@ const Settings = () => {
     const html = document.documentElement;
     if (darkMode) {
       html.classList.remove("dark");
+      html.classList.add("light");
       setDarkMode(false);
       localStorage.setItem("theme", "light");
     } else {
+      html.classList.remove("light");
       html.classList.add("dark");
       setDarkMode(true);
       localStorage.setItem("theme", "dark");

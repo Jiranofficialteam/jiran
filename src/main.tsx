@@ -4,10 +4,12 @@ import "./index.css";
 
 // Initialize theme from localStorage
 const savedTheme = localStorage.getItem("theme");
-if (savedTheme === "light") {
-  document.documentElement.classList.remove("dark");
-} else {
+if (savedTheme === "dark") {
+  document.documentElement.classList.remove("light");
   document.documentElement.classList.add("dark");
+} else {
+  document.documentElement.classList.remove("dark");
+  document.documentElement.classList.add("light");
 }
 
 createRoot(document.getElementById("root")!).render(<App />);

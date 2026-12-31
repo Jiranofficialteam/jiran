@@ -24,8 +24,15 @@ const Header = () => {
 
   const toggleTheme = useCallback(() => {
     const html = document.documentElement;
-    if (darkMode) { html.classList.remove("dark"); localStorage.setItem("theme", "light"); }
-    else { html.classList.add("dark"); localStorage.setItem("theme", "dark"); }
+    if (darkMode) {
+      html.classList.remove("dark");
+      html.classList.add("light");
+      localStorage.setItem("theme", "light");
+    } else {
+      html.classList.remove("light");
+      html.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    }
     setDarkMode(!darkMode);
   }, [darkMode]);
 
@@ -71,19 +78,19 @@ const Header = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-card border-b border-border safe-area-top shadow-sm">
-      <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-2 px-2 md:px-4">
+    <header className="sticky top-0 z-50 border-b border-border bg-card safe-area-top">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 md:px-6">
         {/* === LEFT: Logo + Search === */}
         <div className="flex items-center gap-2 flex-shrink-0">
           <Link to="/" className="flex items-center gap-2 select-none">
             {logoUrl ? (
               <img src={logoUrl} alt={siteName} className="h-10 w-10 rounded-full object-cover" />
             ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full gradient-brand shadow-md">
-                <span className="text-xl font-black text-primary-foreground">{siteName[0]?.toUpperCase()}</span>
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl border-b-2 border-accent bg-primary text-primary-foreground">
+                <span className="text-lg font-bold">{siteName[0]?.toUpperCase()}</span>
               </div>
             )}
-            <span className="hidden sm:inline font-display text-xl font-extrabold gradient-text tracking-tight">{siteName}</span>
+            <span className="hidden sm:inline text-lg font-bold tracking-tight text-foreground">{siteName}</span>
           </Link>
 
           {user && (
@@ -94,7 +101,7 @@ const Header = () => {
                 placeholder={`Search ${siteName}`}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-[240px] rounded-full bg-secondary py-2 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30 transition-all"
+                className="w-[240px] rounded-xl border border-border bg-background py-2 pl-10 pr-4 text-sm outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
               />
             </form>
           )}
@@ -110,7 +117,7 @@ const Header = () => {
                 <Link
                   key={tab.to}
                   to={tab.to}
-                  className={`relative flex flex-1 max-w-[112px] h-12 items-center justify-center mx-0.5 transition-all hover:bg-secondary/60 rounded-lg group ${
+                  className={`relative flex flex-1 max-w-[112px] h-12 items-center justify-center mx-0.5 transition-colors hover:bg-secondary rounded-lg group ${
                     active ? "border-b-[3px] border-primary -mb-[1px]" : ""
                   }`}
                   title={tab.label}
@@ -131,10 +138,10 @@ const Header = () => {
         <div className="flex items-center gap-1 flex-shrink-0">
           {user ? (
             <>
-              <Link to="/create" title="Create" className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-secondary hover:bg-secondary/70 transition-all active:scale-90">
+              <Link to="/create" title="Create" className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-secondary hover:bg-secondary/70 transition-colors">
                 <PlusCircle className="h-5 w-5 text-foreground" />
               </Link>
-              <Link to="/messages" title="Messages" className="relative flex h-10 w-10 items-center justify-center rounded-full bg-secondary hover:bg-secondary/70 transition-all active:scale-90">
+              <Link to="/messages" title="Messages" className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-secondary hover:bg-secondary/70 transition-colors">
                 <MessageCircle className="h-5 w-5 text-foreground" />
                 {unreadMessages > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground border-2 border-card">
@@ -142,7 +149,7 @@ const Header = () => {
                   </span>
                 )}
               </Link>
-              <Link to="/notifications" title="Notifications" className="relative flex h-10 w-10 items-center justify-center rounded-full bg-secondary hover:bg-secondary/70 transition-all active:scale-90">
+              <Link to="/notifications" title="Notifications" className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-secondary hover:bg-secondary/70 transition-colors">
                 <Bell className="h-5 w-5 text-foreground" />
                 {unreadCount > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground border-2 border-card">
@@ -153,7 +160,7 @@ const Header = () => {
               {/* Profile menu trigger */}
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="relative h-10 w-10 rounded-full overflow-hidden ring-2 ring-transparent hover:ring-primary/40 transition-all active:scale-90"
+                className="relative h-10 w-10 rounded-full overflow-hidden ring-1 ring-border hover:ring-primary transition-colors"
                 title="Account"
               >
                 {profile?.avatar_url ? (
